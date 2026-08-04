@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Prueba 001: una experiencia interactiva creada especialmente para Stefhany.">
+  <title>Prueba 001</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="matrix-bg" aria-hidden="true"></canvas>
+
+  <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false">
+    ♪
+  </button>
+  <audio id="music" src="assets/audio/music.mp3" loop preload="none"></audio>
+
+  <section id="boot" class="boot-screen">
+    <div class="terminal terminal--boot">
+      <div class="terminal__bar">
+        <span></span><span></span><span></span>
+        <strong>prueba_001.exe</strong>
+      </div>
+
+      <div class="terminal__body">
+        <p id="boot-line-1"></p>
+        <p id="boot-line-2"></p>
+        <p id="boot-line-3"></p>
+
+        <div id="boot-progress" class="progress" hidden>
+          <div id="boot-progress-fill" class="progress__fill"></div>
+        </div>
+
+        <button id="start-button" class="terminal-button" type="button" hidden>
+          Ejecutar programa
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main id="app" hidden>
+    <section class="section hero">
+      <div class="hero__eyebrow">PRUEBA_001</div>
+      <h1 id="hero-title"></h1>
+      <p id="hero-subtitle"></p>
+
+      <div class="code-card">
+        <code>
+          const <span class="code-accent">detalle</span> = crearAlgo(<span class="code-string">"pensando en vos"</span>);<br>
+          detalle.ejecutar();
+        </code>
+      </div>
+
+      <button class="primary-button" data-scroll="#scanner">Iniciar escaneo</button>
+    </section>
+
+    <section id="scanner" class="section">
+      <header class="section-heading">
+        <span>01 / PERSONALITY_SCAN</span>
+        <h2>Análisis de usuario</h2>
+        <p>Resultados obtenidos mediante tecnología extremadamente cuestionable.</p>
+      </header>
+
+      <div id="scan-card" class="scan-card">
+        <div id="traits-list" class="traits-list"></div>
+        <p id="scan-result" class="scan-result"></p>
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <header class="section-heading">
+        <span>02 / ACHIEVEMENTS</span>
+        <h2>Logros desbloqueados</h2>
+        <p>Datos recopilados sin permiso, pero con buenas intenciones.</p>
+      </header>
+
+      <div id="achievements-grid" class="achievements-grid"></div>
+    </section>
+
+    <section id="memories" class="section">
+      <header class="section-heading">
+        <span>03 / DATABASE</span>
+        <h2>Consulta de recuerdos</h2>
+      </header>
+
+      <div class="sql-box">
+        <code>
+          SELECT recuerdo<br>
+          FROM momentos_compartidos<br>
+          ORDER BY sonrisa DESC;
+        </code>
+      </div>
+
+      <div id="memories-grid" class="memories-grid"></div>
+    </section>
+
+    <section id="quiz" class="section">
+      <header class="section-heading">
+        <span>04 / MINI_GAME</span>
+        <h2>Prueba rápida</h2>
+        <p>Una sola pregunta. Sin presión. Bueno… un poco.</p>
+      </header>
+
+      <div id="quiz-card" class="quiz-card">
+        <p id="quiz-question"></p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="easter-egg" class="section">
+      <header class="section-heading">
+        <span>05 / HIDDEN_OBJECT</span>
+        <h2>Archivo encontrado</h2>
+        <p>Este objeto parece tener un significado especial.</p>
+      </header>
+
+      <button id="lily-button" class="lily-card" type="button">
+        <span class="lily-card__icon">✦</span>
+        <span>Abrir archivo oculto</span>
+      </button>
+
+      <div id="lily-scene" class="lily-scene" hidden>
+        <svg viewBox="0 0 240 360" aria-hidden="true">
+          <path id="stem" class="lily-stem" d="M120 340 C116 270 122 205 120 128"/>
+          <path id="leaf-left" class="lily-leaf" d="M120 270 C78 260 66 228 72 196 C102 208 116 234 120 270 Z"/>
+          <path id="leaf-right" class="lily-leaf" d="M120 225 C158 218 173 188 166 158 C138 169 122 194 120 225 Z"/>
+          <g id="flower" class="lily-flower">
+            <path d="M120 130 C98 95 100 58 120 28 C140 58 142 95 120 130 Z"/>
+            <path d="M120 130 C86 112 60 86 58 52 C91 62 113 91 120 130 Z"/>
+            <path d="M120 130 C154 112 180 86 182 52 C149 62 127 91 120 130 Z"/>
+            <circle cx="120" cy="117" r="5"/>
+          </g>
+        </svg>
+
+        <p id="lily-message"></p>
+      </div>
+    </section>
+
+    <section id="finale" class="section finale">
+      <div class="terminal terminal--final">
+        <div class="terminal__bar">
+          <span></span><span></span><span></span>
+          <strong>resultado_final.txt</strong>
+        </div>
+
+        <div class="terminal__body">
+          <p>✔ Sonrisas intentadas</p>
+          <p>✔ Recuerdos cargados</p>
+          <p>✔ Habilidades de programación demostradas</p>
+          <p id="final-message" class="final-message"></p>
+        </div>
+      </div>
+
+      <button id="restart-button" class="secondary-button" type="button">
+        Ejecutar otra vez
+      </button>
+    </section>
+  </main>
+
+  <div id="memory-modal" class="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal__content">
+      <button id="modal-close" class="modal__close" type="button" aria-label="Cerrar">×</button>
+      <img id="modal-image" src="" alt="">
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
